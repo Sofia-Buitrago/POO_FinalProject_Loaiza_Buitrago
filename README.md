@@ -7,7 +7,7 @@ Sistema de gestión interna para una tienda de videojuegos, escrito en Java 25 (
 | Nombre | Código estudiantil | Cuenta de GitHub |
 |---|---|---|
 | Sofía Buitrago | 74644 | Sofia-Buitrago |
-| Santiago Loaiza | 58068 | santiagoloaiza58068 |
+| Santiago Loaiza | 58068 | santiagoloaiza58068-boop |
 
 ## Descripción general
 
