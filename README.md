@@ -350,10 +350,10 @@ classDiagram
 
 Las demás clases del dominio no tienen CRUD propio:
 
-Store: es la clase central que administra a las demás entidades. No es un dato que se cree, modifique o elimine desde el menú.
-SaleItem: es una línea de la venta. Se crea junto con la Sale y no se modifica ni se elimina por separado.
-RestockSuggestion: la tienda la calcula cada vez que se solicita, no se guarda ni se administra.
-PhysicalGame y DigitalGame: se administran dentro de la entidad Game.
+- Store: es la clase central que administra a las demás entidades. No es un dato que se cree, modifique o elimine desde el menú.
+- SaleItem: es una línea de la venta. Se crea junto con la Sale y no se modifica ni se elimina por separado.
+- RestockSuggestion: la tienda la calcula cada vez que se solicita, no se guarda ni se administra.
+- PhysicalGame y DigitalGame: se administran dentro de la entidad Game.
 
 
 ### Reglas del negocio
