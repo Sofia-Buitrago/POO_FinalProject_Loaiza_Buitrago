@@ -5,6 +5,7 @@ package domain;
  * It is controlled by the stock available in the store.
  */
 public class PhysicalGame extends Game {
+    private static final long serialVersionUID = 1L;
 
     private int stock;
     private int minStock;
@@ -17,6 +18,7 @@ public class PhysicalGame extends Game {
         setStock(stock);
         setMinStock(minStock);
     }
+    /** Returns the stock. */
 
     public int getStock() {
         return stock;
@@ -29,10 +31,12 @@ public class PhysicalGame extends Game {
         }
         this.stock = stock;
     }
+    /** Returns the min stock. */
 
     public int getMinStock() {
         return minStock;
     }
+    /** Changes the min stock. It is checked before saving it. */
 
     public void setMinStock(int minStock) {
         if (minStock < 0) {
@@ -54,11 +58,13 @@ public class PhysicalGame extends Game {
         return stock <= minStock;
     }
 
-    @Override//sobreescribir, el metodo no es de el
+    /** Tells if the stock is enough for the quantity. */
+    @Override
     public boolean isAvailable(int quantity) {
         return quantity > 0 && stock >= quantity;
     }
 
+    /** Reduces the stock by the quantity delivered. */
     @Override
     public void deliver(int quantity) {
         if (!isAvailable(quantity)) {
@@ -66,6 +72,7 @@ public class PhysicalGame extends Game {
         }
         stock = stock - quantity;
     }
+    /** Returns "Physical". */
 
     @Override
     public String getType() {

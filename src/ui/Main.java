@@ -2,7 +2,6 @@ package ui;
 
 import data.DataManager;
 import domain.Store;
-
 import java.io.IOException;
 
 /**
@@ -11,6 +10,7 @@ import java.io.IOException;
  */
 public class Main {
 
+    /** Starts the program. */
     public static void main(String[] args) {
         DataManager dataManager = new DataManager();
         Store store;

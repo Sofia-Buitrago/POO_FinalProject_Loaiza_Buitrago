@@ -19,6 +19,7 @@ public class Category implements Serializable {
         setName(name);
         setDescription(description);
     }
+    /** Returns the id. */
 
     public int getId() {
         return id;
@@ -32,21 +33,25 @@ public class Category implements Serializable {
         this.id = id;
     }
 
+    /** Returns the name. */
     public String getName() {
         return name;
     }
 
+    /** Changes the name. It is checked before saving it. */
     public void setName(String name) {
         if (name == null || name.isBlank()) {
             throw new IllegalArgumentException("The category name cannot be empty.");
         }
         this.name = name.trim();
     }
-
+    
+    /** Returns the description. */
     public String getDescription() {
         return description;
     }
-
+    
+    /** Changes the description. It is checked before saving it. */
     public void setDescription(String description) {
         if (description == null) {
             throw new IllegalArgumentException("The category description cannot be null.");

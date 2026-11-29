@@ -8,6 +8,7 @@ import java.io.Serializable;
  * if the price of the game changes later.
  */
 public class SaleItem implements Serializable {
+    private static final long serialVersionUID = 1L;
 
     private Game game;
     private int quantity;
@@ -29,14 +30,17 @@ public class SaleItem implements Serializable {
         this.unitPrice = unitPrice;
     }
 
+    /** Returns the game. */
     public Game getGame() {
         return game;
     }
 
+    /** Returns the quantity. */
     public int getQuantity() {
         return quantity;
     }
 
+    /** Returns the unit price. */
     public double getUnitPrice() {
         return unitPrice;
     }
@@ -46,6 +50,7 @@ public class SaleItem implements Serializable {
         return quantity * unitPrice;
     }
 
+    /** Returns a short text with the main data, to show it in the console. */
     @Override
     public String toString() {
         return game.getTitle() + " x" + quantity + " = " + calculateSubtotal();

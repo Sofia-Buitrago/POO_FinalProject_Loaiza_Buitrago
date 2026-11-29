@@ -10,6 +10,8 @@ import java.util.List;
  * A sale is never deleted or edited. It can only be cancelled.
  */
 public class Sale implements Serializable {
+    private static final long serialVersionUID = 1L;
+
     private int saleId;
     private LocalDate date;
     private Customer customer;
@@ -41,18 +43,22 @@ public class Sale implements Serializable {
         this.registered = false;
     }
 
+    /** Returns the sale id. */
     public int getSaleId() {
         return saleId;
     }
 
+    /** Returns the date. */
     public LocalDate getDate() {
         return date;
     }
 
+    /** Returns the customer. */
     public Customer getCustomer() {
         return customer;
     }
 
+    /** Returns the employee. */
     public Employee getEmployee() {
         return employee;
     }
@@ -62,10 +68,12 @@ public class Sale implements Serializable {
         return new ArrayList<>(items);
     }
 
+    /** Tells if the sale is cancelled. */
     public boolean isCancelled() {
         return cancelled;
     }
 
+    /** Tells if the sale is registered. */
     public boolean isRegistered() {
         return registered;
     }
@@ -106,6 +114,7 @@ public class Sale implements Serializable {
         cancelled = true;
     }
 
+    /** Returns a short text with the main data, to show it in the console. */
     @Override
     public String toString() {
         String state = "";

@@ -7,6 +7,7 @@ import java.io.Serializable;
  * An employee is deactivated instead of deleted to keep the sales history.
  */
 public class Employee implements Serializable {
+    private static final long serialVersionUID = 1L;
 
     private int id;
     private String fullName;
@@ -24,10 +25,12 @@ public class Employee implements Serializable {
         this.active = true;
     }
 
+    /** Returns the id. */
     public int getId() {
         return id;
     }
 
+    /** Returns the full name. */
     public String getFullName() {
         return fullName;
     }
@@ -40,6 +43,7 @@ public class Employee implements Serializable {
         this.fullName = fullName.trim();
     }
 
+    /** Returns the role. */
     public String getRole() {
         return role;
     }
@@ -52,6 +56,7 @@ public class Employee implements Serializable {
         this.role = role.trim();
     }
 
+    /** Tells if the employee is active. */
     public boolean isActive() {
         return active;
     }
@@ -66,6 +71,7 @@ public class Employee implements Serializable {
         active = true;
     }
 
+    /** Returns a short text with the main data, to show it in the console. */
     @Override
     public String toString() {
         return id + " - " + fullName + " (" + role + ")";

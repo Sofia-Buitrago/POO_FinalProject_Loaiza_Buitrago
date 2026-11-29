@@ -10,6 +10,8 @@ import java.util.List;
  * and applies the business rules that connect them.
  */
 public class Store implements Serializable {
+    private static final long serialVersionUID = 1L;
+
     private String name;
     private List<Game> games;
     private List<Category> categories;
@@ -27,6 +29,7 @@ public class Store implements Serializable {
         sales = new ArrayList<>();
     }
 
+    /** Returns the name. */
     public String getName() {
         return name;
     }
@@ -46,18 +49,22 @@ public class Store implements Serializable {
         return new ArrayList<>(games);
     }
 
+    /** Returns the categories. */
     public List<Category> getCategories() {
         return new ArrayList<>(categories);
     }
 
+    /** Returns the employees. */
     public List<Employee> getEmployees() {
         return new ArrayList<>(employees);
     }
 
+    /** Returns the customers. */
     public List<Customer> getCustomers() {
         return new ArrayList<>(customers);
     }
 
+    /** Returns the sales. */
     public List<Sale> getSales() {
         return new ArrayList<>(sales);
     }
@@ -425,7 +432,6 @@ public class Store implements Serializable {
     // ---------------------------------------------------------------
     // Decision support
     // ---------------------------------------------------------------
-
     /**
      * Recommends which physical games should be restocked.
      * Rules:
@@ -483,5 +489,4 @@ public class Store implements Serializable {
         }
         return total;
     }
-
 }

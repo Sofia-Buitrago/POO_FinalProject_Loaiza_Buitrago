@@ -27,6 +27,7 @@ public abstract class Game implements Serializable {
         setCategory(category);
         this.active = true;
     }
+    /** Returns the code. */
 
     public String getCode() {
         return code;
@@ -39,10 +40,12 @@ public abstract class Game implements Serializable {
         }
         this.code = code.trim();
     }
+    /** Returns the title. */
 
     public String getTitle() {
         return title;
     }
+    /** Changes the title. It is checked before saving it. */
 
     public void setTitle(String title) {
         if (title == null || title.isBlank()) {
@@ -50,10 +53,12 @@ public abstract class Game implements Serializable {
         }
         this.title = title.trim();
     }
+    /** Returns the platform. */
 
     public String getPlatform() {
         return platform;
     }
+    /** Changes the platform. It is checked before saving it. */
 
     public void setPlatform(String platform) {
         if (platform == null || platform.isBlank()) {
@@ -61,10 +66,12 @@ public abstract class Game implements Serializable {
         }
         this.platform = platform.trim();
     }
+    /** Returns the base price. */
 
     public double getBasePrice() {
         return basePrice;
     }
+    /** Changes the base price. It is checked before saving it. */
 
     public void setBasePrice(double basePrice) {
         if (basePrice <= 0) {
@@ -72,10 +79,12 @@ public abstract class Game implements Serializable {
         }
         this.basePrice = basePrice;
     }
+    /** Returns the category. */
 
     public Category getCategory() {
         return category;
     }
+    /** Changes the category. It is checked before saving it. */
 
     public void setCategory(Category category) {
         if (category == null) {
@@ -83,6 +92,7 @@ public abstract class Game implements Serializable {
         }
         this.category = category;
     }
+     /** Tells if the game is active. */
 
     public boolean isActive() {
         return active;
@@ -92,32 +102,18 @@ public abstract class Game implements Serializable {
     public void deactivate() {
         active = false;
     }
+    /** Makes the game available for new sales again. */
 
     public void activate() {
         active = true;
     }
 
     /** Tells if the requested quantity can be delivered. */
-    public abstract boolean isAvailable(int quantity);//firma de metodo
+    public abstract boolean isAvailable(int quantity);
 
     /** Delivers the quantity (reduces stock or uses license keys). */
     public abstract void deliver(int quantity);
 
     /** Returns "Physical" or "Digital". */
-    public abstract String getType();
-
-    @Override
-    public boolean equals(Object obj) {
-        if (obj == null ){
-            return false;
-        }
-        
-        if (this == obj){
-            return true;
-        }
-
-        Game g = (Game) obj;// casteo, obligo a una variable a ser de otro tipo
-
-        return this.code.equals(g.getCode())||this.getTitle().equalsIgnoreCase(g.getTitle());
-    }
+    public abstract String getType();    
 }

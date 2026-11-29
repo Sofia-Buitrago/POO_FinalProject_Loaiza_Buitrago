@@ -8,6 +8,7 @@ import java.util.List;
  * It is controlled by the license keys available in the store.
  */
 public class DigitalGame extends Game {
+    private static final long serialVersionUID = 1L;
 
     private double downloadSizeGb;
     private List<String> licenseKeys;
@@ -21,10 +22,12 @@ public class DigitalGame extends Game {
         licenseKeys = new ArrayList<>();
     }
 
+    /** Returns the download size (GB). */
     public double getDownloadSizeGb() {
         return downloadSizeGb;
     }
-
+    
+    /** Changes the download size (GB). It is checked before saving it. */
     public void setDownloadSizeGb(double downloadSizeGb) {
         if (downloadSizeGb <= 0) {
             throw new IllegalArgumentException("The download size must be greater than 0.");
@@ -53,11 +56,13 @@ public class DigitalGame extends Game {
         return licenseKeys.size();
     }
 
+    /** Tells if there are enough license keys for the quantity. */
     @Override
     public boolean isAvailable(int quantity) {
         return quantity > 0 && licenseKeys.size() >= quantity;
     }
 
+    /** Uses (removes) the license keys that are delivered. */
     @Override
     public void deliver(int quantity) {
         if (!isAvailable(quantity)) {
@@ -68,6 +73,7 @@ public class DigitalGame extends Game {
         }
     }
 
+    /** Returns "Digital". */
     @Override
     public String getType() {
         return "Digital";
